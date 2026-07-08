@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label for="original_link">Original Link:</label>
+    <input
+        type="text"
+        id="original_link"
+        name="original_link"
+        placeholder="Enter original URL"
+    >
+
+    <br>
+
+    <button type="submit">Submit</button>
+    {% if shortened_url %}
+    <p>Shortened URL:</p>
+    <a href="/{{ shortened_url }}/">
+        http://127.0.0.1:8000/{{ shortened_url }}/
+    </a>
+{% endif %}
+</form>
+
+</body>
+</html>
